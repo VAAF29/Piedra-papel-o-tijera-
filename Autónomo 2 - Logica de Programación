@@ -1,0 +1,40 @@
+import random
+
+def mostrar_bienvenida():
+    print("====================================")
+    print(" ¡Bienvenido al juego Piedra, Papel o Tijera! ")
+    print("====================================")
+
+def solicitar_nombre():
+    nombre = input("Por favor, ingresa tu nombre: ")
+    return nombre
+
+def solicitar_opcion():
+    print("\nElige una opción:")
+    print("1. Piedra")
+    print("2. Papel")
+    print("3. Tijera")
+    print("0. Salir")
+    opcion = input("Tu elección: ")
+    return opcion
+
+def generar_eleccion_computadora():
+    return random.choice(["1", "2", "3"])  # 1=Piedra, 2=Papel, 3=Tijera
+
+def determinar_ganador(op_jugador, op_computadora):
+    if op_jugador == op_computadora:
+        return "empate"
+    elif (op_jugador == "1" and op_computadora == "3") or \
+         (op_jugador == "3" and op_computadora == "2") or \
+         (op_jugador == "2" and op_computadora == "1"):
+        return "jugador"
+    else:
+        return "computadora"
+
+def mostrar_resultado(op_jugador, op_computadora, resultado, nombre):
+    opciones = {"1": "Piedra", "2": "Papel", "3": "Tijera"}
+    print("\n================= RESULTADO =================")
+    print(f"{nombre} eligió: {opciones[op_jugador]}")
+    print(f"La computadora eligió: {opciones[op_computadora]}")
+    
+  
